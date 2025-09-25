@@ -1,0 +1,20 @@
+# Configuration for the PostgreSQL database.
+# Intended for production environments — avoid hardcoding credentials here;
+# use environment variables or a secret manager instead.
+spring:
+  datasource:
+    url: jdbc:postgresql://<pro_postgres_url>:5432/accounts
+    username: <postgres_user>
+    password: <password>
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false # Keeping SQL logs off in prod
+    properties:
+      hibernate:
+        format_sql: true
+  redis:
+    host: <redis_host>
+    port: 6379
+    password: <password>
